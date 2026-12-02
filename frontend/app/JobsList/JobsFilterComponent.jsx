@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import omit from 'lodash.omit';
 import ItemEntryName from "../common/ItemEntryName.jsx";
 import ClickableIcon from "../common/ClickableIcon.jsx";
-import RefreshButton from "../common/RefreshButton.jsx";
+import RefreshButton from "../common/RefreshButton";
 import {Grid, MenuItem, Select, createStyles, withStyles, InputLabel, Button} from "@material-ui/core";
 import {Refresh} from "@material-ui/icons";
 

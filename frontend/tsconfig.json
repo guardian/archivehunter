@@ -12,7 +12,8 @@
     "sourceMap": true,
     "strict": true,
     "isolatedModules": true,
-    "target": "ES2016"
+    "target": "ES2016",
+    "useUnknownInCatchVariables": false
   },
   "include": ["./app/", "__tests__", "types/types.d.ts"],
   "exclude": ["node_modules"]
