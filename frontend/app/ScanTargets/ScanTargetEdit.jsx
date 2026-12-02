@@ -344,7 +344,7 @@ class ScanTargetEdit extends React.Component {
             <ScanTargetActionsBox idToLoad={this.state.idToLoad}
                                   actionDidStart={(msg)=>this.setState({lastErrorSeverity: "info", lastError:msg, showingAlert: true})}
                                   actionDidFail={(msg)=>this.setState({lastErrorSeverity: "error", lastError:msg, showingAlert:true})}
-                                  actionDidSucceed={}
+                                  actionDidSucceed={(msg) => this.setState({lastErrorSeverity: "success", lastError:msg, showingAlert: true})}
                                   classes={this.props.classes}
                                   bucketName={this.state.bucketName}/>
                 </Grid>
