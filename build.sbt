@@ -7,7 +7,7 @@ enablePlugins(RiffRaffArtifact, DockerPlugin, SystemdPlugin)
 
 ThisBuild / libraryDependencySchemes += "org.scala-lang.modules" % "scala-java8-compat" % "pvp"
 scalacOptions := Seq("-unchecked", "-deprecation", "-feature", "-language:postfixOps")
-scalaVersion := "2.13.9"
+scalaVersion := "2.13.10"
 
 val akkaVersion = "2.6.18"
 val akkaClusterVersion = "1.1.3"
@@ -19,7 +19,7 @@ val jacksonCoreVersion = "2.15.0"
 
 lazy val commonSettings = Seq(
   version := "1.0",
-  scalaVersion := "2.13.8",
+  scalaVersion := "2.13.10",
   libraryDependencies ++= Seq("org.apache.logging.log4j" % "log4j-core" % "2.17.1",
     "com.beust" % "jcommander" % "1.75", //snyk identified as vulnerable
     "org.apache.logging.log4j" % "log4j-api" % "2.17.1",
