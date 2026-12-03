@@ -34,7 +34,7 @@
   "author": "Andy Gallagher <andy.gallagher@theguardian.com>",
   "devDependencies": {
     "@babel/traverse": "^7.23.2",
-    "@teamsupercell/typings-for-css-modules-loader": "^2.2.0",
+    "@teamsupercell/typings-for-css-modules-loader": "^2.5.2",
     "@types/enzyme": "^3.10.5",
     "@types/jest": "^27.4.1",
     "@types/moxios": "^0.4.10",
