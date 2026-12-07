@@ -57,7 +57,7 @@ lazy val commonSettings = Seq(
     "com.fasterxml.jackson.dataformat" % "jackson-dataformat-cbor" % jacksonVersion,
     "com.fasterxml.jackson.core" % "jackson-databind" % jacksonCoreVersion,
     "com.google.guava" % "guava" % "30.0-jre",
-      specs2 % Test
+      specs2 % Test)
 )
 
 lazy val `archivehunter` = (project in file("."))
