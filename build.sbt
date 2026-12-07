@@ -187,6 +187,7 @@ lazy val autoDowningLambda = (project in file("lambda/autodowning")).settings(co
     ),
     assembly / assemblyJarName := "autoDowningLambda.jar",
     assembly / assemblyMergeStrategy := {
+      case PathList("codegen-resources", _ @ _*) => MergeStrategy.discard
       case PathList(ps @ _*) if ps.last=="module-info.class" => MergeStrategy.discard
       case meta(_) => MergeStrategy.discard
       case PathList(ps @ _*) if ps.last=="mime.types" => MergeStrategy.last
