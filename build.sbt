@@ -173,7 +173,7 @@ lazy val proxyStatsGathering = (project in file("ProxyStatsGathering"))
 
 lazy val autoDowningLambda = (project in file("lambda/autodowning")).settings(commonSettings, name:="autoDowningLambda")
   .settings(commonSettings,
-    libraryDependencies :=Seq(
+    libraryDependencies ++= Seq(
       "com.amazonaws" % "aws-lambda-java-events" % "3.11.0",
       "software.amazon.awssdk" % "ec2" % awsSdk2Version,
       "software.amazon.awssdk" % "url-connection-client" % awsSdk2Version,
