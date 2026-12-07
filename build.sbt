@@ -16,6 +16,20 @@ val awsSdkVersion = "1.12.641"
 val awsSdk2Version = "2.17.124"
 val jacksonVersion = "2.15.0"
 val jacksonCoreVersion = "2.15.0"
+val nettyVersion = "4.1.137.Final"
+
+ThisBuild / dependencyOverrides ++= Seq(
+  "netty-buffer",
+  "netty-codec",
+  "netty-codec-http",
+  "netty-codec-http2",
+  "netty-common",
+  "netty-handler",
+  "netty-resolver",
+  "netty-transport",
+  "netty-transport-classes-epoll",
+  "netty-transport-native-unix-common"
+).map(module => "io.netty" % module % nettyVersion)
 
 lazy val commonSettings = Seq(
   version := "1.0",
