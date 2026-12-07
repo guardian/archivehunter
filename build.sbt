@@ -145,8 +145,10 @@ lazy val inputLambda = (project in file("lambda/input"))
     "com.typesafe.akka" %% "akka-protobuf" % akkaVersion,
     "com.typesafe.akka" %% "akka-protobuf-v3" % akkaVersion,
   ),
-  excludeDependencies +=
-    ExclusionRule("org.scala-lang", "scala-compiler"),
+  assembly / assemblyExcludedJars := {
+    val cp = (assembly / fullClasspath).value
+    cp.filter(_.data.getName.startsWith("scala-compiler-"))
+  },
   assembly / assemblyJarName:= "inputLambda.jar",
   assembly / assemblyMergeStrategy:= {
     case PathList("javax", "servlet", xs @ _*)         => MergeStrategy.first
