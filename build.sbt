@@ -57,13 +57,17 @@ lazy val commonSettings = Seq(
     "com.fasterxml.jackson.dataformat" % "jackson-dataformat-cbor" % jacksonVersion,
     "com.fasterxml.jackson.core" % "jackson-databind" % jacksonCoreVersion,
     "com.google.guava" % "guava" % "30.0-jre",
-      specs2 % Test)
+      specs2 % Test
 )
 
 lazy val `archivehunter` = (project in file("."))
   .enablePlugins(PlayScala)
   .dependsOn(common)
   .settings(commonSettings,
+    excludeDependencies ++= Seq(
+      ExclusionRule("org.seleniumhq.selenium", "htmlunit-driver"),
+      ExclusionRule("net.sourceforge.htmlunit", "htmlunit")
+    ),
     libraryDependencies ++= Seq(
       "com.dripower" %% "play-circe" % "2812.0",
       "com.fasterxml.jackson.module" %% "jackson-module-scala" % "2.15.0",
