@@ -32,6 +32,7 @@ ThisBuild / dependencyOverrides ++= Seq(
 ).map(module => "io.netty" % module % nettyVersion)
 
 ThisBuild / dependencyOverrides ++= Seq(
+  "org.scala-lang" % "scala-library" % "2.13.10",
   "org.apache.commons" % "commons-text" % "1.10.0",
   "org.apache.commons" % "commons-lang3" % "3.12.0"
 )
