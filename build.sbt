@@ -31,6 +31,11 @@ ThisBuild / dependencyOverrides ++= Seq(
   "netty-transport-native-unix-common"
 ).map(module => "io.netty" % module % nettyVersion)
 
+ThisBuild / dependencyOverrides ++= Seq(
+  "org.apache.commons" % "commons-text" % "1.10.0",
+  "org.apache.commons" % "commons-lang3" % "3.12.0"
+)
+
 lazy val commonSettings = Seq(
   version := "1.0",
   scalaVersion := "2.13.10",
@@ -64,10 +69,6 @@ lazy val `archivehunter` = (project in file("."))
   .enablePlugins(PlayScala)
   .dependsOn(common)
   .settings(commonSettings,
-    dependencyOverrides ++= Seq(
-      "org.apache.commons" % "commons-text" % "1.10.0",
-      "org.apache.commons" % "commons-lang3" % "3.12.0"
-    ),
     libraryDependencies ++= Seq(
       "com.dripower" %% "play-circe" % "2812.0",
       "com.fasterxml.jackson.module" %% "jackson-module-scala" % "2.15.0",
