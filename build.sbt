@@ -16,6 +16,20 @@ val awsSdkVersion = "1.12.641"
 val awsSdk2Version = "2.17.124"
 val jacksonVersion = "2.15.0"
 val jacksonCoreVersion = "2.15.0"
+val nettyVersion = "4.1.137.Final"
+
+ThisBuild / dependencyOverrides ++= Seq(
+  "netty-buffer",
+  "netty-codec",
+  "netty-codec-http",
+  "netty-codec-http2",
+  "netty-common",
+  "netty-handler",
+  "netty-resolver",
+  "netty-transport",
+  "netty-transport-classes-epoll",
+  "netty-transport-native-unix-common"
+).map(module => "io.netty" % module % nettyVersion)
 
 lazy val commonSettings = Seq(
   version := "1.0",
@@ -50,6 +64,10 @@ lazy val `archivehunter` = (project in file("."))
   .enablePlugins(PlayScala)
   .dependsOn(common)
   .settings(commonSettings,
+    dependencyOverrides ++= Seq(
+      "org.apache.commons" % "commons-text" % "1.10.0",
+      "org.apache.commons" % "commons-lang3" % "3.12.0"
+    ),
     libraryDependencies ++= Seq(
       "com.dripower" %% "play-circe" % "2812.0",
       "com.fasterxml.jackson.module" %% "jackson-module-scala" % "2.15.0",
@@ -131,6 +149,10 @@ lazy val inputLambda = (project in file("lambda/input"))
     "com.typesafe.akka" %% "akka-protobuf" % akkaVersion,
     "com.typesafe.akka" %% "akka-protobuf-v3" % akkaVersion,
   ),
+  assembly / assemblyExcludedJars := {
+    val cp = (assembly / fullClasspath).value
+    cp.filter(_.data.getName.startsWith("scala-compiler-"))
+  },
   assembly / assemblyJarName:= "inputLambda.jar",
   assembly / assemblyMergeStrategy:= {
     case PathList("javax", "servlet", xs @ _*)         => MergeStrategy.first
@@ -173,7 +195,8 @@ lazy val proxyStatsGathering = (project in file("ProxyStatsGathering"))
 
 lazy val autoDowningLambda = (project in file("lambda/autodowning")).settings(commonSettings, name:="autoDowningLambda")
   .settings(commonSettings,
-    libraryDependencies :=Seq(
+    libraryDependencies := Seq(
+      "org.scala-lang" % "scala-library" % scalaVersion.value,
       "com.amazonaws" % "aws-lambda-java-events" % "3.11.0",
       "software.amazon.awssdk" % "ec2" % awsSdk2Version,
       "software.amazon.awssdk" % "url-connection-client" % awsSdk2Version,
@@ -187,6 +210,7 @@ lazy val autoDowningLambda = (project in file("lambda/autodowning")).settings(co
     ),
     assembly / assemblyJarName := "autoDowningLambda.jar",
     assembly / assemblyMergeStrategy := {
+      case PathList("codegen-resources", _ @ _*) => MergeStrategy.discard
       case PathList(ps @ _*) if ps.last=="module-info.class" => MergeStrategy.discard
       case meta(_) => MergeStrategy.discard
       case PathList(ps @ _*) if ps.last=="mime.types" => MergeStrategy.last
