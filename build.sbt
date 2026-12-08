@@ -64,10 +64,6 @@ lazy val `archivehunter` = (project in file("."))
   .enablePlugins(PlayScala)
   .dependsOn(common)
   .settings(commonSettings,
-    excludeDependencies ++= Seq(
-      ExclusionRule("org.seleniumhq.selenium", "htmlunit-driver"),
-      ExclusionRule("net.sourceforge.htmlunit", "htmlunit")
-    ),
     libraryDependencies ++= Seq(
       "com.dripower" %% "play-circe" % "2812.0",
       "com.fasterxml.jackson.module" %% "jackson-module-scala" % "2.15.0",
