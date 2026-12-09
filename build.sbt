@@ -33,8 +33,27 @@ ThisBuild / dependencyOverrides ++= Seq(
 
 ThisBuild / dependencyOverrides ++= Seq(
   "org.scala-lang" % "scala-library" % "2.13.10",
-  "org.apache.commons" % "commons-text" % "1.10.0",
-  "org.apache.commons" % "commons-lang3" % "3.12.0"
+  "org.apache.commons" % "commons-text" % "1.11.0",
+  "org.apache.commons" % "commons-lang3" % "3.18.0"
+)
+
+val seleniumVersion = "4.16.1"
+
+lazy val htmlUnitTestSettings = Seq(
+  excludeDependencies +=
+    ExclusionRule("org.seleniumhq.selenium", "htmlunit-driver"),
+
+  libraryDependencies +=
+    "org.seleniumhq.selenium" % "htmlunit3-driver" % seleniumVersion % Test,
+
+  dependencyOverrides ++= Seq(
+    "selenium-api",
+    "selenium-support",
+    "selenium-firefox-driver",
+    "selenium-remote-driver"
+  ).map(module =>
+    "org.seleniumhq.selenium" % module % seleniumVersion
+  )
 )
 
 lazy val commonSettings = Seq(
@@ -106,6 +125,7 @@ lazy val `archivehunter` = (project in file("."))
       "io.sentry" % "sentry-logback" % "6.25.2",
       guice, ehcache, ws)
   )
+  .settings(htmlUnitTestSettings)
 
 val lambdaDeps = Seq(
 )
@@ -127,6 +147,7 @@ lazy val common = (project in file("common"))
       "com.amazonaws" % "aws-java-sdk-cloudformation" % awsSdkVersion,
     )
   )
+  .settings(htmlUnitTestSettings)
 
 val meta = """META.INF(.)*""".r
 
@@ -170,6 +191,7 @@ lazy val inputLambda = (project in file("lambda/input"))
 
   }
 )
+.settings(htmlUnitTestSettings)
 
 lazy val proxyStatsGathering = (project in file("ProxyStatsGathering"))
   .dependsOn(common)
@@ -194,6 +216,7 @@ lazy val proxyStatsGathering = (project in file("ProxyStatsGathering"))
       Cmd("USER", "demiourgos728")
     )
   )
+  .settings(htmlUnitTestSettings)
 
 lazy val autoDowningLambda = (project in file("lambda/autodowning")).settings(commonSettings, name:="autoDowningLambda")
   .settings(commonSettings,
@@ -221,6 +244,7 @@ lazy val autoDowningLambda = (project in file("lambda/autodowning")).settings(co
         oldStrategy(x)
     }
   )
+  .settings(htmlUnitTestSettings)
 
 val jsTargetDir = "target/riffraff/packages"
 
