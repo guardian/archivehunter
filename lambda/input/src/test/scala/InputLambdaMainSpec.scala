@@ -12,7 +12,6 @@ import com.amazonaws.services.lambda.runtime.Context
 import com.amazonaws.services.s3.model.ObjectMetadata
 import com.amazonaws.services.sqs.AmazonSQS
 import com.amazonaws.services.sqs.model.{SendMessageRequest, SendMessageResult}
-import com.sksamuel.elastic4s.embedded.LocalNode
 import com.theguardian.multimedia.archivehunter.common.cmn_models._
 import org.junit.runner.RunWith
 import org.specs2.runner.JUnitRunner

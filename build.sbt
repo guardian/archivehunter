@@ -80,8 +80,6 @@ lazy val commonSettings = Seq(
     "com.sksamuel.elastic4s" %% "elastic4s-http" % elastic4sVersion  exclude("com.fasterxml.jackson.module","jackson-module-scala"),
     "com.sksamuel.elastic4s" %% "elastic4s-circe" % elastic4sVersion,
     "com.sksamuel.elastic4s" %% "elastic4s-http-streams" % elastic4sVersion,
-    "com.sksamuel.elastic4s" %% "elastic4s-testkit" % elastic4sVersion % "test",
-    "com.sksamuel.elastic4s" %% "elastic4s-embedded" % elastic4sVersion % "test",
     "com.typesafe.akka" %% "akka-actor" % akkaVersion,
     "software.amazon.awssdk" % "dynamodb" % awsSdk2Version,
     "software.amazon.awssdk" % "s3" % awsSdk2Version,
@@ -105,8 +103,6 @@ lazy val `archivehunter` = (project in file("."))
       "com.fasterxml.jackson.module" %% "jackson-module-scala" % "2.15.0",
       "com.sksamuel.elastic4s" %% "elastic4s-http" % elastic4sVersion exclude("com.fasterxml.jackson.module","jackson-module-scala"),
       "com.sksamuel.elastic4s" %% "elastic4s-circe" % elastic4sVersion,
-      "com.sksamuel.elastic4s" %% "elastic4s-testkit" % elastic4sVersion % "test",
-      "com.sksamuel.elastic4s" %% "elastic4s-embedded" % elastic4sVersion % "test",
       "com.fasterxml.jackson.core" % "jackson-databind" % jacksonCoreVersion,
       "com.typesafe.akka" %% "akka-cluster-tools" % akkaVersion,
       "com.lightbend.akka" %% "akka-stream-alpakka-s3" % "3.0.2",
@@ -165,6 +161,7 @@ val meta = """META.INF(.)*""".r
 lazy val inputLambda = (project in file("lambda/input"))
   .dependsOn(common)
   .settings(commonSettings,
+  Test / classLoaderLayeringStrategy := ClassLoaderLayeringStrategy.Flat,
   // https://mvnrepository.com/artifact/com.amazonaws/aws-java-sdk-lambda
   libraryDependencies ++= Seq(
     "org.apache.logging.log4j" % "log4j-core" % "2.17.1",
@@ -172,8 +169,6 @@ lazy val inputLambda = (project in file("lambda/input"))
     "org.apache.logging.log4j" % "log4j-1.2-api" % "2.17.1",
     "com.sksamuel.elastic4s" %% "elastic4s-http" % elastic4sVersion,
     "com.sksamuel.elastic4s" %% "elastic4s-circe" % elastic4sVersion,
-    "com.sksamuel.elastic4s" %% "elastic4s-testkit" % elastic4sVersion % "test",
-    "com.sksamuel.elastic4s" %% "elastic4s-embedded" % elastic4sVersion % "test",
     "com.amazonaws" % "aws-java-sdk-lambda" % awsSdkVersion,
     "com.amazonaws" % "aws-lambda-java-events" % "2.1.0",
     "com.amazonaws" % "aws-lambda-java-core" % "1.0.0",
