@@ -10,6 +10,7 @@ scalacOptions := Seq("-unchecked", "-deprecation", "-feature", "-language:postfi
 scalaVersion := "2.13.10"
 
 val akkaVersion = "2.6.18"
+val akkaHttpVersion = "10.2.7"
 val akkaClusterVersion = "1.1.3"
 val elastic4sVersion = "6.7.8"
 val awsSdkVersion = "1.12.641"
@@ -30,6 +31,16 @@ ThisBuild / dependencyOverrides ++= Seq(
   "netty-transport-classes-epoll",
   "netty-transport-native-unix-common"
 ).map(module => "io.netty" % module % nettyVersion)
+
+ThisBuild / dependencyOverrides ++= Seq(
+  "akka-http",
+  "akka-http-core",
+  "akka-parsing",
+  "akka-http-spray-json",
+  "akka-http-xml"
+).map(module =>
+  "com.typesafe.akka" %% module % akkaHttpVersion
+)
 
 ThisBuild / dependencyOverrides ++= Seq(
   "org.scala-lang" % "scala-library" % "2.13.10",
@@ -114,9 +125,9 @@ lazy val `archivehunter` = (project in file("."))
       "com.typesafe.akka" %% "akka-discovery" % akkaVersion,
       "com.typesafe.akka" %% "akka-actor-typed" % akkaVersion,
       "com.typesafe.akka" %% "akka-serialization-jackson" % akkaVersion,
-      "com.typesafe.akka" %% "akka-http-spray-json" % "10.2.7",
-      "com.typesafe.akka" %% "akka-http-xml" % "10.2.7",
-      "com.typesafe.akka" %% "akka-http" % "10.2.7",
+      "com.typesafe.akka" %% "akka-http-spray-json" % akkaHttpVersion,
+      "com.typesafe.akka" %% "akka-http-xml" % akkaHttpVersion,
+      "com.typesafe.akka" %% "akka-http" % akkaHttpVersion,
       "com.nimbusds" % "nimbus-jose-jwt" % "9.37.2",
       "com.gu" % "kinesis-logback-appender" % "2.0.3",
       "com.fasterxml.jackson.dataformat" % "jackson-dataformat-cbor" % jacksonVersion,
