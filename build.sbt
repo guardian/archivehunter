@@ -48,6 +48,9 @@ ThisBuild / dependencyOverrides ++= Seq(
   "org.apache.commons" % "commons-lang3" % "3.18.0"
 )
 
+ThisBuild / excludeDependencies +=
+  ExclusionRule("org.lz4", "lz4-java")
+
 val seleniumVersion = "4.16.1"
 
 lazy val htmlUnitTestSettings = Seq(
@@ -91,6 +94,7 @@ lazy val commonSettings = Seq(
     "com.fasterxml.jackson.dataformat" % "jackson-dataformat-cbor" % jacksonVersion,
     "com.fasterxml.jackson.core" % "jackson-databind" % jacksonCoreVersion,
     "com.google.guava" % "guava" % "30.0-jre",
+    "at.yawk.lz4" % "lz4-java" % "1.12.1",
       specs2 % Test)
 )
 
