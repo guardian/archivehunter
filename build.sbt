@@ -51,6 +51,9 @@ ThisBuild / dependencyOverrides ++= Seq(
 ThisBuild / excludeDependencies +=
   ExclusionRule("org.lz4", "lz4-java")
 
+ThisBuild / dependencyOverrides +=
+  "commons-io" % "commons-io" % "2.15.1"
+
 val seleniumVersion = "4.16.1"
 
 lazy val htmlUnitTestSettings = Seq(
