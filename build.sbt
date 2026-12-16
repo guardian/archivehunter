@@ -18,6 +18,7 @@ val awsSdk2Version = "2.17.124"
 val jacksonVersion = "2.18.11"
 val jacksonCoreVersion = jacksonVersion
 val nettyVersion = "4.1.137.Final"
+val guavaVersion = "33.7.2-jre"
 
 ThisBuild / dependencyOverrides ++= Seq(
   "netty-buffer",
@@ -66,6 +67,9 @@ ThisBuild / dependencyOverrides ++= Seq(
   "com.fasterxml.jackson.module" % "jackson-module-parameter-names" % jacksonVersion
 )
 
+ThisBuild / dependencyOverrides +=
+  "com.google.guava" % "guava" % guavaVersion
+
 val seleniumVersion = "4.16.1"
 
 lazy val htmlUnitTestSettings = Seq(
@@ -108,7 +112,7 @@ lazy val commonSettings = Seq(
     "com.fasterxml.jackson.dataformat" % "jackson-dataformat-yaml" % jacksonVersion,
     "com.fasterxml.jackson.dataformat" % "jackson-dataformat-cbor" % jacksonVersion,
     "com.fasterxml.jackson.core" % "jackson-databind" % jacksonCoreVersion,
-    "com.google.guava" % "guava" % "30.0-jre",
+    "com.google.guava" % "guava" % guavaVersion,
     "at.yawk.lz4" % "lz4-java" % "1.12.1",
       specs2 % Test)
 )
