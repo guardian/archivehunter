@@ -9,7 +9,7 @@ ThisBuild / libraryDependencySchemes += "org.scala-lang.modules" % "scala-java8-
 scalacOptions := Seq("-unchecked", "-deprecation", "-feature", "-language:postfixOps")
 scalaVersion := "2.13.10"
 
-val akkaVersion = "2.6.18"
+val akkaVersion = "2.6.21"
 val akkaHttpVersion = "10.2.7"
 val akkaClusterVersion = "1.1.3"
 val elastic4sVersion = "6.7.8"
