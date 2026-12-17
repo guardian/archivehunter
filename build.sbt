@@ -7,7 +7,7 @@ enablePlugins(RiffRaffArtifact, DockerPlugin, SystemdPlugin)
 
 ThisBuild / libraryDependencySchemes += "org.scala-lang.modules" % "scala-java8-compat" % "pvp"
 scalacOptions := Seq("-unchecked", "-deprecation", "-feature", "-language:postfixOps")
-scalaVersion := "2.13.10"
+scalaVersion := "2.13.18"
 
 val akkaVersion = "2.6.21"
 val akkaHttpVersion = "10.2.7"
@@ -44,7 +44,7 @@ ThisBuild / dependencyOverrides ++= Seq(
 )
 
 ThisBuild / dependencyOverrides ++= Seq(
-  "org.scala-lang" % "scala-library" % "2.13.10",
+  "org.scala-lang" % "scala-library" % "2.13.18",
   "org.apache.commons" % "commons-text" % "1.11.0",
   "org.apache.commons" % "commons-lang3" % "3.18.0"
 )
@@ -91,16 +91,15 @@ lazy val htmlUnitTestSettings = Seq(
 
 lazy val commonSettings = Seq(
   version := "1.0",
-  scalaVersion := "2.13.10",
+  scalaVersion := "2.13.18",
   libraryDependencies ++= Seq("org.apache.logging.log4j" % "log4j-core" % "2.17.1",
     "com.beust" % "jcommander" % "1.75", //snyk identified as vulnerable
     "org.apache.logging.log4j" % "log4j-api" % "2.17.1",
     "com.amazonaws" % "aws-java-sdk-elastictranscoder"% awsSdkVersion,
     "com.amazonaws" % "aws-java-sdk-sqs"% awsSdkVersion,
-    "com.dripower" %% "play-circe" % "2812.0",
+    "com.dripower" %% "play-circe" % "2814.4",
     "com.fasterxml.jackson.module" %% "jackson-module-scala" % jacksonVersion,
     "com.sksamuel.elastic4s" %% "elastic4s-http" % elastic4sVersion  exclude("com.fasterxml.jackson.module","jackson-module-scala"),
-    "com.sksamuel.elastic4s" %% "elastic4s-circe" % elastic4sVersion,
     "com.sksamuel.elastic4s" %% "elastic4s-http-streams" % elastic4sVersion,
     "com.typesafe.akka" %% "akka-actor" % akkaVersion,
     "software.amazon.awssdk" % "dynamodb" % awsSdk2Version,
@@ -122,10 +121,9 @@ lazy val `archivehunter` = (project in file("."))
   .dependsOn(common)
   .settings(commonSettings,
     libraryDependencies ++= Seq(
-      "com.dripower" %% "play-circe" % "2812.0",
+      "com.dripower" %% "play-circe" % "2814.4",
       "com.fasterxml.jackson.module" %% "jackson-module-scala" % jacksonVersion,
       "com.sksamuel.elastic4s" %% "elastic4s-http" % elastic4sVersion exclude("com.fasterxml.jackson.module","jackson-module-scala"),
-      "com.sksamuel.elastic4s" %% "elastic4s-circe" % elastic4sVersion,
       "com.fasterxml.jackson.core" % "jackson-databind" % jacksonCoreVersion,
       "com.typesafe.akka" %% "akka-cluster-tools" % akkaVersion,
       "com.lightbend.akka" %% "akka-stream-alpakka-s3" % "3.0.2",
@@ -160,7 +158,11 @@ lazy val `archivehunter` = (project in file("."))
 val lambdaDeps = Seq(
 )
 
-val circeVersion = "0.12.0-M3" //required for compatibility with elastic4s-circe
+val circeVersion = "0.14.15"
+val jawnVersion = "1.7.0"
+
+ThisBuild / dependencyOverrides +=
+  "org.typelevel" %% "jawn-parser" % jawnVersion
 
 lazy val common = (project in file("common"))
   .settings(commonSettings,
@@ -191,7 +193,6 @@ lazy val inputLambda = (project in file("lambda/input"))
     "org.apache.logging.log4j" % "log4j-api" % "2.17.1",
     "org.apache.logging.log4j" % "log4j-1.2-api" % "2.17.1",
     "com.sksamuel.elastic4s" %% "elastic4s-http" % elastic4sVersion,
-    "com.sksamuel.elastic4s" %% "elastic4s-circe" % elastic4sVersion,
     "com.amazonaws" % "aws-java-sdk-lambda" % awsSdkVersion,
     "com.amazonaws" % "aws-lambda-java-events" % "2.1.0",
     "com.amazonaws" % "aws-lambda-java-core" % "1.0.0",
