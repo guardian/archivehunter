@@ -211,6 +211,7 @@ lazy val inputLambda = (project in file("lambda/input"))
     case PathList("javax", "servlet", xs @ _*)         => MergeStrategy.first
     case PathList(ps @ _*) if ps.last endsWith ".html" => MergeStrategy.first
     case "application.conf" => MergeStrategy.concat
+    case "deriving.conf" => MergeStrategy.concat
     case PathList("META-INF","org","apache","logging","log4j","core","config","plugins","Log4j2Plugins.dat") => MergeStrategy.last
     case PathList(ps @ _*) if ps.last == "module-info.class" => MergeStrategy.discard
     case PathList(ps @ _*) if ps.last=="mime.types" => MergeStrategy.last
@@ -265,6 +266,7 @@ lazy val autoDowningLambda = (project in file("lambda/autodowning")).settings(co
     ),
     assembly / assemblyJarName := "autoDowningLambda.jar",
     assembly / assemblyMergeStrategy := {
+      case "deriving.conf" => MergeStrategy.concat
       case PathList("codegen-resources", _ @ _*) => MergeStrategy.discard
       case PathList(ps @ _*) if ps.last=="module-info.class" => MergeStrategy.discard
       case meta(_) => MergeStrategy.discard
