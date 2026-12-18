@@ -5,7 +5,6 @@ import com.amazonaws.services.s3.AmazonS3Client
 import com.amazonaws.services.s3.model.ObjectMetadata
 import com.sksamuel.elastic4s.http.search.SearchHit
 import com.theguardian.multimedia.archivehunter.common.{ArchiveEntry, ArchiveEntryHitReader, MimeType, StorageClass, StorageClassEncoder, ZonedDateTimeEncoder}
-import org.elasticsearch.index.reindex.ScrollableHitSource.BasicHit
 import org.specs2.mock.Mockito
 import org.specs2.mutable.Specification
 import software.amazon.awssdk.services.s3.S3Client
