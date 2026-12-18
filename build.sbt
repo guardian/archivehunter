@@ -77,7 +77,8 @@ lazy val htmlUnitTestSettings = Seq(
     ExclusionRule("org.seleniumhq.selenium", "htmlunit-driver"),
 
   libraryDependencies +=
-    "org.seleniumhq.selenium" % "htmlunit3-driver" % seleniumVersion % Test,
+    ("org.seleniumhq.selenium" % "htmlunit3-driver" % seleniumVersion % Test)
+      .exclude("org.eclipse.jetty.websocket", "websocket-client"),
 
   dependencyOverrides ++= Seq(
     "selenium-api",
