@@ -19,6 +19,8 @@ val jacksonVersion = "2.18.11"
 val jacksonCoreVersion = jacksonVersion
 val nettyVersion = "4.1.137.Final"
 val guavaVersion = "33.7.2-jre"
+val logbackVersion = "1.5.38"
+val slf4jVersion = "2.0.17"
 
 ThisBuild / dependencyOverrides ++= Seq(
   "netty-buffer",
@@ -69,6 +71,14 @@ ThisBuild / dependencyOverrides ++= Seq(
 
 ThisBuild / dependencyOverrides +=
   "com.google.guava" % "guava" % guavaVersion
+
+ThisBuild / dependencyOverrides ++= Seq(
+  "ch.qos.logback" % "logback-core" % logbackVersion,
+  "ch.qos.logback" % "logback-classic" % logbackVersion,
+  "org.slf4j" % "slf4j-api" % slf4jVersion,
+  "org.slf4j" % "jul-to-slf4j" % slf4jVersion,
+  "org.slf4j" % "jcl-over-slf4j" % slf4jVersion
+)
 
 val seleniumVersion = "4.16.1"
 
