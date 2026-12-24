@@ -1,22 +1,22 @@
 import React from 'react';
-import {shallow,mount} from 'enzyme';
+import {render} from "../../test-utils/render";
 import BreadcrumbComponent from '../../app/common/BreadcrumbComponent';
 import {BrowserRouter} from 'react-router-dom';
 
 describe("BreadcrumbComponent", ()=> {
     it("should render a path to a set of clickable breadcrumbs", ()=>{
-        const rendered = mount(<BrowserRouter root="/"><BreadcrumbComponent path="/path/to/some/page"/></BrowserRouter>);
-        console.log(rendered.html());
+        const rendered = render(<BrowserRouter root="/"><BreadcrumbComponent path="/path/to/some/page"/></BrowserRouter>);
+        console.log(rendered.innerHTML);
 
-        const bc = rendered.find("span");
-        expect(bc.find("Link").at(0).props().to).toEqual("/path");
-        expect(bc.find("Link").at(0).text()).toEqual("path");
-        expect(bc.find("Link").at(1).props().to).toEqual("/path/to");
-        expect(bc.find("Link").at(1).text()).toEqual("to");
-        expect(bc.find("Link").at(2).props().to).toEqual("/path/to/some");
-        expect(bc.find("Link").at(2).text()).toEqual("some");
-        expect(bc.find("Link").at(3).props().to).toEqual("/path/to/some/page");
-        expect(bc.find("Link").at(3).text()).toEqual("page");
-        expect(bc.find("Link").length).toEqual(4)
+        const links = rendered.querySelectorAll("span a");
+        expect(links[0].getAttribute("href")).toEqual("/path");
+        expect(links[0].textContent).toEqual("path");
+        expect(links[1].getAttribute("href")).toEqual("/path/to");
+        expect(links[1].textContent).toEqual("to");
+        expect(links[2].getAttribute("href")).toEqual("/path/to/some");
+        expect(links[2].textContent).toEqual("some");
+        expect(links[3].getAttribute("href")).toEqual("/path/to/some/page");
+        expect(links[3].textContent).toEqual("page");
+        expect(links.length).toEqual(4)
     });
 });

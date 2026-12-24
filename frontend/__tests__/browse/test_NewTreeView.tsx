@@ -1,7 +1,8 @@
 import React from "react";
 import moxios from "moxios";
 import {loadInPaths, TreeLeaf} from "../../app/browse/NewTreeView";
-import {mount} from "enzyme";
+import {render} from "../../test-utils/render";
+import {TreeView} from "@material-ui/lab";
 import sinon from "sinon";
 import {PathEntry} from "../../app/types";
 import {act} from "react-dom/test-utils";
@@ -51,48 +52,70 @@ describe("TreeLeaf", ()=>{
     beforeEach(()=>moxios.install());
     afterEach(()=>moxios.uninstall());
 
-    it("should load in data when it is clicked",  (done)=>{
+    it("should load in data when it is clicked", async ()=>{
         const leafSelectedSpy = sinon.spy();
+
         const sampleNode:PathEntry = {
             name: "directory",
             fullpath: "path/to/directory/",
             idx: 0
-        }
-        const rendered = mount(<TreeLeaf path={sampleNode} leafWasSelected={leafSelectedSpy} collectionName="my-collection" parentKey="0"/>);
+        };
 
-        try {
-            expect(rendered.find("div.MuiTreeItem-label").text()).toEqual("directory");
+        const rendered = render(
+            <TreeView>
+                <TreeLeaf path={sampleNode}
+                          leafWasSelected={leafSelectedSpy}
+                          collectionName="my-collection"
+                          parentKey="0"/>
+            </TreeView>
+        );
 
-            rendered.childAt(0).props().onIconClick();
+        const label = rendered.querySelector("div.MuiTreeItem-label");
+        expect(label).not.toBeNull();
+        expect(label!.textContent).toEqual("directory");
 
-            moxios.wait(async ()=>{
-                const request = moxios.requests.mostRecent();
-                expect(request.url).toEqual("/api/browse/my-collection?prefix=path/to/directory/");
+        const icon = rendered.querySelector<HTMLDivElement>(
+            "div.MuiTreeItem-iconContainer"
+        );
 
-                try {
-                    await act(async ()=> {
-                        await request.respondWith({
-                            status: 200,
-                            response: {
-                                status: "ok",
-                                entityClass: "directory",
-                                entries: [
-                                    "path/to/directory/content1/",
-                                    "path/to/directory/content2/",
-                                    "path/to/directory/content3/",
-                                ]
-                            }
-                        });
-                    });
-                    rendered.update();
-                    done();
-                } catch (err) {
-                    done.fail(err);
+        expect(icon).not.toBeNull();
+
+        act(()=>{
+            icon!.click();
+        });
+
+        await new Promise<void>(resolve => moxios.wait(resolve));
+
+        const request = moxios.requests.mostRecent();
+
+        expect(request.url).toEqual(
+            "/api/browse/my-collection?prefix=path/to/directory/"
+        );
+
+        await act(async ()=>{
+            await request.respondWith({
+                status: 200,
+                response: {
+                    status: "ok",
+                    entityClass: "directory",
+                    entries: [
+                        "path/to/directory/content1/",
+                        "path/to/directory/content2/",
+                        "path/to/directory/content3/",
+                    ]
                 }
-            })
-        } catch(err) {
-            done.fail(err);
-        }
+            });
+        });
 
-    })
+        const labels = Array.from(
+            rendered.querySelectorAll("div.MuiTreeItem-label")
+        ).map(element => element.textContent);
+
+        expect(labels).toEqual([
+            "directory",
+            "content1",
+            "content2",
+            "content3"
+        ]);
+    });
 });
