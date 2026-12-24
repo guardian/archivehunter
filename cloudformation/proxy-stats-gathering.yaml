@@ -116,6 +116,7 @@ Resources:
               Value: true
             - Name: PROBLEMS_INDEX_NAME
               Value: !Ref ProblemsIndexName
+          ReadonlyRootFilesystem: true
           LogConfiguration:
             LogDriver: awslogs
             Options:
